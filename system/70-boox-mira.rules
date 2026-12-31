@@ -1,0 +1,3 @@
+# BOOX Mira monitor: let the logged-in user control it over USB
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0416", ATTRS{idProduct}=="5020", TAG+="uaccess"
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="0416", ATTR{idProduct}=="5020", TAG+="uaccess"

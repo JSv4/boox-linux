@@ -1,0 +1,30 @@
+/* Used by content.js, which marks what each element needs.
+ * "clean" keeps the site's design; "bw" forces black on white. Photos stay in both. */
+html[data-eink] *, html[data-eink] *::before, html[data-eink] *::after {
+  text-shadow: none !important; backdrop-filter: none !important; scroll-behavior: auto !important;
+  animation-duration: 1ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;
+}
+/* Shortened, not removed: sites wait for the end of a fade to close menus. */
+html[data-eink] [data-eink-fade] { transition-duration: 1ms !important; transition-delay: 0s !important; }
+html[data-eink] *::before, html[data-eink] *::after, html[data-eink] :is(svg, svg *) { transition: none !important; }
+html[data-eink="measure"] *, html[data-eink] [data-eink-probe] { transition: none !important; }
+
+:is(html[data-eink="clean"], html[data-eink="bw"]) [data-eink-bg] { background-color: var(--eink-bg) !important; }
+:is(html[data-eink="clean"], html[data-eink="bw"]) [data-eink-flat] { background-image: none !important; }
+:is(html[data-eink="clean"], html[data-eink="bw"]) [data-eink-solid] { border-color: var(--eink-line) !important; }
+:is(html[data-eink="clean"], html[data-eink="bw"]) [data-eink-line="none"] { box-shadow: none !important; }
+:is(html[data-eink="clean"], html[data-eink="bw"]) :is([data-eink-line="outline"], [data-eink-edge]) { box-shadow: 0 0 0 1px var(--eink-edge, #000) !important; }
+:is(html[data-eink="clean"], html[data-eink="bw"]) [data-eink-cliptext] { background: none !important; color: #000 !important; -webkit-text-fill-color: #000 !important; }
+:is(html[data-eink="clean"], html[data-eink="bw"]) *::before, :is(html[data-eink="clean"], html[data-eink="bw"]) *::after { box-shadow: none !important; }
+html[data-eink="clean"] [data-eink-fg] { color: var(--eink-fg) !important; }
+html[data-eink="clean"] ::placeholder { color: #000 !important; opacity: 1 !important; }
+
+html[data-eink="bw"], html[data-eink="bw"] body { background-color: #fff !important; }
+html[data-eink="bw"] *:not(img, video, canvas, picture, svg, svg *, iframe) { color: #000 !important; -webkit-text-fill-color: #000 !important; }
+html[data-eink="bw"] :is(a, a *):not(img, svg, svg *) { color: #00f !important; -webkit-text-fill-color: #00f !important; }
+html[data-eink="bw"] a { text-decoration: underline !important; }
+html[data-eink="bw"] [data-eink-light] { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html[data-eink="bw"] [data-eink-ondark] { background-color: #000 !important; color: #fff !important; }
+html[data-eink="bw"] [contenteditable]:not([contenteditable="false"]) { background-color: #fff !important; }
+html[data-eink="bw"] :is(button, input, select, textarea, [role="button"], [role="dialog"], [role="menu"], dialog) { box-shadow: 0 0 0 1px #000 !important; }
+html[data-eink="bw"] :is([aria-selected="true"], [aria-current]:not([aria-current="false"]), [aria-pressed="true"]) { box-shadow: 0 0 0 3px #000 !important; }

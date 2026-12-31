@@ -1,0 +1,11 @@
+# Lets the Mira AppImage create user namespaces, which Chromium's sandbox needs.
+# Same approach as Ubuntu's own chrome and code profiles.
+
+abi <abi/4.0>,
+include <tunables/global>
+
+profile mira-appimage /usr/bin/Mira-latest.AppImage flags=(unconfined) {
+  userns,
+
+  include if exists <local/mira-appimage>
+}

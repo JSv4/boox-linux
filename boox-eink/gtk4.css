@@ -1,0 +1,103 @@
+/* boox-eink: e-ink theme for GTK 4 and libadwaita apps.
+ * Uses only black, white and pure primaries. A color e-ink panel shows those
+ * without dots; every other shade gets speckled. Shadows become solid lines. */
+:root {
+  --accent-bg-color: #0000ff; --accent-fg-color: #ffffff; --accent-color: #0000ff;
+  --destructive-bg-color: #ff0000; --destructive-fg-color: #ffffff; --destructive-color: #ff0000;
+  --error-bg-color: #ff0000; --error-fg-color: #ffffff; --error-color: #ff0000;
+  --warning-bg-color: #ffff00; --warning-fg-color: #000000; --warning-color: #000000;
+  --success-bg-color: #00ff00; --success-fg-color: #000000; --success-color: #000000;
+  --window-bg-color: #ffffff; --window-fg-color: #000000;
+  --view-bg-color: #ffffff; --view-fg-color: #000000;
+  --headerbar-bg-color: #ffffff; --headerbar-fg-color: #000000; --headerbar-border-color: #000000;
+  --headerbar-backdrop-color: #ffffff; --headerbar-shade-color: #000000; --headerbar-darker-shade-color: #000000;
+  --sidebar-bg-color: #ffffff; --sidebar-fg-color: #000000; --sidebar-backdrop-color: #ffffff;
+  --sidebar-border-color: #000000; --sidebar-shade-color: #000000;
+  --secondary-sidebar-bg-color: #ffffff; --secondary-sidebar-fg-color: #000000;
+  --secondary-sidebar-backdrop-color: #ffffff; --secondary-sidebar-border-color: #000000;
+  --secondary-sidebar-shade-color: #000000;
+  --card-bg-color: #ffffff; --card-fg-color: #000000; --card-shade-color: #000000;
+  --popover-bg-color: #ffffff; --popover-fg-color: #000000; --popover-shade-color: #000000;
+  --dialog-bg-color: #ffffff; --dialog-fg-color: #000000;
+  --overview-bg-color: #ffffff; --overview-fg-color: #000000;
+  --thumbnail-bg-color: #ffffff; --thumbnail-fg-color: #000000;
+  --active-toggle-bg-color: #000000; --active-toggle-fg-color: #ffffff;
+  --shade-color: #000000; --scrollbar-outline-color: #ffffff;
+  --border-color: #000000; --border-opacity: 100%; --dim-opacity: 100%; --disabled-opacity: 45%;
+  --window-radius: 8px;
+}
+
+* { box-shadow: none; text-shadow: none; -gtk-icon-shadow: none; transition: none; }
+
+/* Windows: a solid frame. The clear outer ring keeps the edge easy to grab. */
+window.csd { box-shadow: 0 0 0 2px #000000, 0 0 0 16px transparent; }
+window.csd:backdrop { box-shadow: 0 0 0 1px #000000, 0 0 0 16px transparent; }
+window.csd.maximized, window.csd.fullscreen, window.csd.tiled { box-shadow: none; }
+window, window.background, .view, textview, textview > text, iconview, listview, gridview, columnview { background-color: #ffffff; color: #000000; }
+headerbar, .top-bar, .bottom-bar, searchbar > revealer > box, actionbar > revealer > box { background: #ffffff; color: #000000; }
+headerbar, toolbarview > .top-bar { box-shadow: inset 0 -1px #000000; }
+toolbarview > .top-bar headerbar { box-shadow: none; }
+toolbarview > .bottom-bar, actionbar > revealer > box { box-shadow: inset 0 1px #000000; }
+/* Background windows get a thinner frame instead of fading to gray. */
+*:backdrop > windowhandle, tabbar .box:backdrop > *, searchbar > revealer > box:backdrop > *, actionbar > revealer > box:backdrop > * { filter: none; }
+.dim-label, .dimmed, .subtitle, .caption, .caption-heading { opacity: 1; color: inherit; }
+
+/* Buttons */
+button { background: #ffffff; color: #000000; box-shadow: inset 0 0 0 1px #000000; }
+button:hover { box-shadow: inset 0 0 0 2px #000000; }
+button:active, button:checked { background: #000000; color: #ffffff; }
+button.flat, headerbar button, .toolbar button, windowcontrols button, menubutton.flat > button, splitbutton.flat > button, row button.image-button { background: transparent; color: inherit; box-shadow: none; }
+button.flat:hover, headerbar button:hover, .toolbar button:hover, menubutton.flat > button:hover { box-shadow: inset 0 0 0 1px currentColor; }
+button.flat:active, button.flat:checked, headerbar button:active, headerbar button:checked, .toolbar button:checked, menubutton > button:checked { background: #000000; color: #ffffff; }
+button.suggested-action { background: #0000ff; color: #ffffff; box-shadow: none; }
+button.destructive-action { background: #ff0000; color: #ffffff; box-shadow: none; }
+button.suggested-action:hover, button.destructive-action:hover { box-shadow: inset 0 0 0 2px #000000; }
+windowcontrols button > image { background: #ffffff; color: #000000; box-shadow: inset 0 0 0 1px #000000; }
+windowcontrols button:hover > image { background: #000000; color: #ffffff; }
+*:focus-visible { outline-color: #0000ff; }
+
+/* Text boxes and controls */
+entry, spinbutton { background: #ffffff; color: #000000; box-shadow: inset 0 0 0 1px #000000; }
+entry:focus-within, spinbutton:focus-within { outline: 2px solid #0000ff; outline-offset: -2px; }
+row spinbutton, row entry, row spinbutton:focus-within, row entry:focus-within { box-shadow: none; outline: none; }
+placeholder { opacity: 1; color: #000000; }
+selection, textview > text > selection { background-color: #0000ff; color: #ffffff; }
+switch { background: #ffffff; box-shadow: inset 0 0 0 2px #000000; }
+switch:checked { background: #0000ff; }
+switch > slider { background: #000000; }
+switch:checked > slider { background: #ffffff; box-shadow: inset 0 0 0 2px #000000; }
+check, radio { background: #ffffff; color: #000000; box-shadow: inset 0 0 0 2px #000000; }
+check:checked, radio:checked, check:indeterminate { background: #0000ff; color: #ffffff; }
+scale > trough, progressbar > trough, levelbar > trough { background: #ffffff; box-shadow: inset 0 0 0 1px #000000; }
+scale > trough > highlight, progressbar > trough > progress, levelbar > trough > block.filled { background: #0000ff; }
+scale > trough > slider { background: #ffffff; box-shadow: inset 0 0 0 2px #000000; }
+scrollbar > range > trough { background: transparent; }
+scrollbar > range > trough > slider { background: #000000; opacity: 1; }
+undershoot, overshoot { background: none; box-shadow: none; }
+separator { background: #000000; }
+
+/* Lists and cards */
+.card, list.boxed-list, list.content, listview.boxed-list, .boxed-list-separate > row { background: #ffffff; color: #000000; box-shadow: inset 0 0 0 1px #000000; }
+list.boxed-list > row, list.content > row { border-bottom: 1px solid #000000; background-clip: padding-box; }
+list.boxed-list > row:last-child, list.content > row:last-child { border-bottom: none; }
+row.activatable:hover, listview > row:hover, .navigation-sidebar > row:hover, placessidebar row:hover { background: transparent; box-shadow: inset 4px 0 #000000; }
+row:selected, listview > row:selected, columnview > listview > row:selected, .navigation-sidebar > row:selected, placessidebar row:selected, gridview > child:selected, flowboxchild:selected { background: #000000; color: #ffffff; }
+row:selected label, row:selected image, gridview > child:selected label { color: #ffffff; }
+.sidebar-pane { background: #ffffff; border-right: 1px solid #000000; }
+
+/* Menus, dialogs, tabs */
+popover > contents { background: #ffffff; color: #000000; border: 2px solid #000000; }
+popover > arrow { background: #ffffff; border: 2px solid #000000; }
+popover.menu modelbutton:hover, popover.menu modelbutton:selected, dropdown popover listview > row:hover { background: #000000; color: #ffffff; box-shadow: none; }
+tooltip, tooltip.background { background: #ffffff; color: #000000; border: 1px solid #000000; }
+dimming { background: transparent; }
+dialog-host > dialog sheet, bottom-sheet > sheet, window.messagedialog, window.dialog { background: #ffffff; box-shadow: 0 0 0 2px #000000; }
+toast, .osd, .app-notification { background: #000000; color: #ffffff; }
+toast button, .osd button { color: #ffffff; }
+tab, tabbar tab { background: #ffffff; color: #000000; box-shadow: inset 0 0 0 1px #000000; }
+tab:checked, tab:selected, tabbar tab:selected, notebook > header tab:checked { background: #000000; color: #ffffff; }
+viewswitcher button:checked, toggle-group > toggle:checked { background: #000000; color: #ffffff; }
+toggle-group { background: #ffffff; box-shadow: inset 0 0 0 1px #000000; }
+infobar > revealer > box, infobar.info > revealer > box, infobar.question > revealer > box, infobar.warning > revealer > box, infobar.error > revealer > box { background: #ffffff; color: #000000; box-shadow: inset 0 -1px #000000; }
+#NautilusPathBar { background: #ffffff; box-shadow: inset 0 0 0 1px #000000; }
+banner > revealer > widget { background: #ffff00; color: #000000; }

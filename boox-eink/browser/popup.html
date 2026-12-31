@@ -1,0 +1,18 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>E-ink</title>
+<style>
+  body { font: 500 16px/1.4 "Ubuntu Sans", system-ui, sans-serif; width: 270px; margin: 0; padding: 14px; background: #fff; color: #000; }
+  h1 { font-size: 16px; margin: 0 0 10px; overflow-wrap: anywhere; }
+  button { display: block; width: 100%; margin: 0 0 8px; padding: 9px 12px; font: inherit; text-align: left; background: #fff; color: #000; border: 2px solid #000; border-radius: 6px; }
+  button[aria-pressed="true"] { background: #000; color: #fff; }
+  button:focus-visible { outline: 3px solid #00f; outline-offset: 1px; }
+  label { display: flex; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid #000; }
+  input { width: 18px; height: 18px; accent-color: #00f; }
+</style>
+<h1 id="site">This site</h1>
+<button data-mode="clean">Clean up effects</button>
+<button data-mode="bw">Black on white</button>
+<button data-mode="off">Leave alone</button>
+<label><input type="checkbox" id="every"> Also on my other screens</label>
+<script src="popup.js"></script>

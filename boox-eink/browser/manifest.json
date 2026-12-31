@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "E-ink clean-up",
+  "version": "1.0",
+  "description": "Removes shadows, gradients and gray tones from web pages on an e-ink monitor.",
+  "permissions": ["storage", "activeTab"],
+  "content_scripts": [{ "matches": ["<all_urls>"], "css": ["page.css"], "js": ["content.js"], "run_at": "document_start", "all_frames": true, "match_about_blank": true }],
+  "action": { "default_popup": "popup.html", "default_title": "E-ink clean-up", "default_icon": { "32": "icon.png", "128": "icon.png" } },
+  "icons": { "128": "icon.png" },
+  "browser_specific_settings": { "gecko": { "id": "eink-cleanup@boox.local", "strict_min_version": "128.0", "data_collection_permissions": { "required": ["none"] } } }
+}

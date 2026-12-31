@@ -1,0 +1,7 @@
+{
+  "uuid": "eink@boox.local",
+  "name": "E-ink look",
+  "description": "Black and white panel, dock and menus with solid lines, for e-ink monitors.",
+  "shell-version": ["49"],
+  "version": 1
+}

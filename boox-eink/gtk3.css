@@ -1,0 +1,56 @@
+/* boox-eink: e-ink theme for GTK 3 apps. Same rules as gtk4.css. */
+@define-color theme_bg_color #ffffff;
+@define-color theme_fg_color #000000;
+@define-color theme_base_color #ffffff;
+@define-color theme_text_color #000000;
+@define-color theme_selected_bg_color #0000ff;
+@define-color theme_selected_fg_color #ffffff;
+@define-color theme_unfocused_bg_color #ffffff;
+@define-color theme_unfocused_fg_color #000000;
+@define-color theme_unfocused_base_color #ffffff;
+@define-color theme_unfocused_text_color #000000;
+@define-color borders #000000;
+@define-color unfocused_borders #000000;
+
+* { box-shadow: none; text-shadow: none; -gtk-icon-shadow: none; transition: none; }
+decoration, window.csd > decoration { box-shadow: 0 0 0 2px #000000, 0 0 0 16px transparent; }
+.background, .view, textview text, iconview, treeview.view, stack, viewport, .sidebar, placessidebar, list, row { background-color: #ffffff; background-image: none; color: #000000; }
+headerbar, .titlebar, toolbar, menubar, statusbar, actionbar > revealer > box, searchbar > revealer > box, notebook > header { background: #ffffff; color: #000000; border-color: #000000; }
+headerbar, .titlebar { border-bottom: 1px solid #000000; }
+headerbar .title, headerbar .subtitle, .dim-label { color: #000000; opacity: 1; }
+button, combobox button { background: #ffffff; color: #000000; border: 1px solid #000000; }
+button:hover { background: #ffffff; box-shadow: inset 0 0 0 1px #000000; }
+button:active, button:checked { background: #000000; color: #ffffff; }
+button.flat, headerbar button, toolbar button { background: transparent; border-color: transparent; }
+button.flat:hover, headerbar button:hover, toolbar button:hover { border-color: #000000; }
+headerbar button:checked, toolbar button:checked { background: #000000; color: #ffffff; }
+button.suggested-action { background: #0000ff; color: #ffffff; }
+button.destructive-action { background: #ff0000; color: #ffffff; }
+entry, spinbutton { background: #ffffff; color: #000000; border: 1px solid #000000; }
+entry:focus, spinbutton:focus { border-color: #0000ff; box-shadow: inset 0 0 0 1px #0000ff; }
+selection, entry selection, textview text selection { background-color: #0000ff; color: #ffffff; }
+row:selected, treeview.view:selected, iconview:selected, .view:selected, flowboxchild:selected { background-color: #000000; color: #ffffff; }
+row:selected label, row:selected image { color: #ffffff; }
+row:hover, treeview.view:hover { background-color: #ffffff; box-shadow: inset 4px 0 #000000; }
+menu, .menu, .context-menu, popover.background { background: #ffffff; color: #000000; border: 2px solid #000000; }
+menuitem:hover, menubar > menuitem:hover, modelbutton:hover { background: #000000; color: #ffffff; }
+tooltip, tooltip.background { background: #ffffff; color: #000000; border: 1px solid #000000; }
+tooltip * { background: transparent; color: #000000; }
+check, radio { background: #ffffff; color: #000000; border: 2px solid #000000; }
+check:checked, radio:checked { background: #0000ff; color: #ffffff; }
+switch { background: #ffffff; border: 2px solid #000000; }
+switch:checked { background: #0000ff; }
+switch slider { background: #000000; border: none; }
+switch:checked slider { background: #ffffff; }
+scale trough, progressbar trough, levelbar trough { background: #ffffff; border: 1px solid #000000; }
+scale highlight, progressbar progress, levelbar block.filled { background: #0000ff; border-color: #0000ff; }
+scale slider { background: #ffffff; border: 2px solid #000000; }
+scrollbar, scrollbar trough { background: #ffffff; border-color: #000000; }
+scrollbar slider { background: #000000; border: 2px solid #ffffff; }
+notebook > header tab { background: #ffffff; color: #000000; border: 1px solid #000000; }
+notebook > header tab:checked { background: #000000; color: #ffffff; }
+notebook > header tab:checked label { color: #ffffff; }
+notebook, notebook > stack, frame > border, scrolledwindow.frame { border-color: #000000; }
+infobar, infobar > revealer > box { background: #ffffff; color: #000000; border-bottom: 1px solid #000000; }
+separator, paned > separator { background: #000000; }
+undershoot, overshoot { background: none; }
